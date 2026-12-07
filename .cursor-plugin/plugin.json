@@ -1,0 +1,21 @@
+{
+  "name": "noergo",
+  "version": "0.1.0",
+  "description": "Build, read and reorganize mind maps, boards and notes in noergo while you talk.",
+  "author": {
+    "name": "noergo"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mind map",
+    "whiteboard",
+    "notes",
+    "kanban",
+    "brainstorming",
+    "planning",
+    "productivity"
+  ],
+  "homepage": "https://noergo.com",
+  "repository": "https://github.com/nhkameda/noergo-plugin",
+  "logo": "assets/logo.png"
+}

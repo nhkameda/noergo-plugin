@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "noergo": {
+      "type": "http",
+      "url": "https://noergo.com/mcp"
+    }
+  }
+}

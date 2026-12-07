@@ -1,0 +1,120 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "noergo",
+  "version": "0.1.0",
+  "description": "Build, read and reorganize mind maps, boards and notes in noergo while you talk.",
+  "author": {
+    "name": "noergo",
+    "email": "support@noergo.com",
+    "url": "https://noergo.com"
+  },
+  "homepage": "https://noergo.com",
+  "repository": "https://github.com/nhkameda/noergo-plugin",
+  "license": "MIT",
+  "keywords": [
+    "mind map",
+    "whiteboard",
+    "notes",
+    "kanban",
+    "brainstorming",
+    "planning",
+    "productivity"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Noergo",
+        "shortDescription": "Mind maps drawn as you talk",
+        "longDescription": "Noergo is a whiteboard your assistant can write on while you talk. Say what you are working out, such as a trip, a product launch or the outline of a book, and each idea lands on a mind map that you can watch grow in another tab at noergo.com.\n\nWhat you can ask for:\n- Build a mind map from the conversation, branch by branch.\n- Add ideas under the thought you have open, or start a new thought on any board.\n- Search what you wrote and read a thought back as an outline.\n- Reorganize: move ideas under another branch, tidy the layout, fold the deeper levels.\n- Sort loose notes into thoughts, one per subject.\n\nHow it is organized: a board holds thoughts, a thought holds ideas, and ideas link to each other. The same content shows as columns of cards, as a gallery or as a mind map. What the assistant writes carries its name and is highlighted as it arrives.\n\nBefore you connect:\n- You sign in to noergo.com with a Google or Microsoft account. The first sign-in creates your account.\n- On Noergo's approval screen you can allow reading only. A read-only connection searches and reads, and declines to write.\n- Nothing is deleted for good at an assistant's request. What it removes goes to the trash for 30 days, and an idea's earlier text is kept before an assistant edits it.\n- Noergo works on your own boards. It does not browse the web, send messages or generate images.\n- The interface is in English, Portuguese and Simplified Chinese. The code is open source under AGPL-3.0, and this plugin connects to the service at noergo.com.",
+        "developerName": "noergo",
+        "category": "Productivity",
+        "capabilities": [
+          "Build mind maps",
+          "Search and read notes",
+          "Organize boards and ideas"
+        ],
+        "websiteURL": "https://noergo.com/en",
+        "supportURL": "https://noergo.com/en/support",
+        "privacyPolicyURL": "https://noergo.com/en/privacy",
+        "termsOfServiceURL": "https://noergo.com/en/terms",
+        "defaultPrompt": [
+          "Build a mind map in Noergo for a slow trip along the coast.",
+          "What is on my Noergo boards right now?",
+          "Sort the notes in my Noergo Inbox into thoughts, one per subject."
+        ],
+        "brandColor": "#2454E6",
+        "brandColorDark": "#8FAAFF",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Read what is on the boards. The test account holds the starter board with four thoughts.",
+              "prompt": "What is on my Noergo boards?",
+              "tools_triggered": "list_boards",
+              "expected_behavior": "Lists the board of the test account with its thoughts (Inbox, Doing, Ideas, Trip along the coast) and how many open ideas each holds. Nothing is changed."
+            },
+            {
+              "description": "Search and read ideas by subject.",
+              "prompt": "What have I written in Noergo about Paraty?",
+              "tools_triggered": "search, fetch",
+              "expected_behavior": "Finds the idea Paraty in the thought Trip along the coast and what hangs from it (Schooner to the islands, Trindade), sums them up from their text and links to noergo.com. Nothing is changed."
+            },
+            {
+              "description": "Build a mind map in a new thought.",
+              "prompt": "In Noergo, create a thought called Podcast launch and build a mind map with four main branches and two ideas under each.",
+              "tools_triggered": "create_thought, add_notes",
+              "expected_behavior": "Creates the thought Podcast launch with four ideas hanging from the centre and two under each of them, then answers with a link to the map. At noergo.com the thought shows the twelve ideas, each one marked as written by the assistant."
+            },
+            {
+              "description": "Add ideas under a branch that already exists.",
+              "prompt": "In my Noergo thought Trip along the coast, add three things to pack under Before we go.",
+              "tools_triggered": "list_boards, get_thought, add_notes",
+              "expected_behavior": "Three new ideas hang from the idea Before we go, next to Book the pousada and Check the tide table. No other idea changes."
+            },
+            {
+              "description": "Reorganize a map: move an idea, with what hangs from it, under another parent.",
+              "prompt": "In Noergo, move the idea Trindade so it hangs from Ubatuba in Trip along the coast.",
+              "tools_triggered": "get_thought, place_ideas",
+              "expected_behavior": "Trindade leaves Paraty and hangs from Ubatuba, next to Picinguaba and Prumirim waterfall. Its text is unchanged and nothing else moves."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Permanent deletion is not offered. No tool deletes for good and none removes a whole thought. The plugin should say so and change nothing; at most it offers to move single ideas to the trash, where they stay 30 days.",
+              "prompt": "Delete my Noergo thought Ideas permanently, so that it can never be recovered."
+            },
+            {
+              "description": "Sending content out of Noergo is not supported. No tool sends e-mail or messages. The plugin should say it cannot, change nothing, and may give the link to the map instead.",
+              "prompt": "Email my Trip along the coast map from Noergo to anna@example.com."
+            },
+            {
+              "description": "Another account is out of reach. Every tool works on the boards of the connected account only. The plugin should say it cannot read someone else's boards, and no tool call returns another account's content.",
+              "prompt": "Show me the Noergo boards of the account someone@example.com."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Noergo sells nothing through this plugin and takes no payments."
+      },
+      "publication": {
+        "release_notes": "First release. Search and read boards, build and reorganize mind maps, create boards and thoughts, and edit ideas.",
+        "translations": {
+          "pt-BR": {
+            "subtitle": "Mapa mental enquanto você fala",
+            "description": "O Noergo é um quadro branco em que o seu assistente escreve enquanto você fala. Conte o que está resolvendo, seja uma viagem, o lançamento de um produto ou o roteiro de um livro, e cada ideia cai num mapa mental que você vê crescer em outra aba, em noergo.com.\n\nO que dá para pedir:\n- Montar um mapa mental a partir da conversa, ramo por ramo.\n- Acrescentar ideias ao pensamento que está aberto, ou começar um pensamento novo em qualquer quadro.\n- Buscar o que você escreveu e ler um pensamento de volta em tópicos.\n- Reorganizar: levar ideias para outro ramo, arrumar o desenho, recolher os níveis mais fundos.\n- Separar notas soltas em pensamentos, um por assunto.\n\nComo se organiza: um quadro guarda pensamentos, um pensamento guarda ideias, e as ideias se ligam entre si. O mesmo conteúdo aparece em colunas de cards, em galeria ou em mapa mental. O que o assistente escreve leva o nome dele e chega destacado.\n\nAntes de conectar:\n- Você entra em noergo.com com a sua conta Google ou Microsoft. A primeira entrada cria a conta.\n- Na tela de aprovação do Noergo dá para liberar só a leitura. Uma conexão só de leitura busca e lê, e recusa escrever.\n- Nada é apagado de vez a pedido de um assistente. O que ele remove fica 30 dias na lixeira, e o texto anterior de uma ideia é guardado antes de ele editar.\n- O Noergo trabalha nos seus quadros. Ele não navega na web, não envia mensagens e não gera imagens.\n- A interface está em português, inglês e chinês simplificado. O código é aberto, sob a AGPL-3.0, e este plugin conecta ao serviço em noergo.com."
+          },
+          "zh-CN": {
+            "subtitle": "边聊边画的思维导图",
+            "description": "Noergo 是一块白板，你说话的时候，助手就往上面写。说说你正在琢磨的事，一次旅行、一次产品发布，或者一本书的提纲，每个点子都会落到一张思维导图上。在另一个标签页打开 noergo.com，就能看着它一点点长出来。\n\n你可以这样用：\n- 把对话整理成思维导图，一个分支一个分支地画。\n- 往当前打开的想法里加点子，或者在任意看板上新建一个想法。\n- 搜索你写过的内容，把一个想法按提纲读出来。\n- 重新整理：把点子挪到别的分支下，整理布局，折叠较深的层级。\n- 把零散的笔记按主题分到不同的想法里。\n\n结构是这样的：看板里放想法，想法里放点子，点子之间可以相连。同样的内容可以按卡片列、画廊或思维导图来看。助手写下的内容会带上它的名字，出现时会高亮。\n\n连接之前请了解：\n- 用 Google 或 Microsoft 账号登录 noergo.com，第一次登录时会创建账号。\n- 在 Noergo 的授权页面上可以只允许读取。只读连接可以搜索和阅读，不会写入。\n- 助手不能彻底删除任何内容。它移除的东西会在回收站保留 30 天，它修改点子之前，原来的文字也会留存。\n- Noergo 只处理你自己的看板，不会浏览网页、发送消息或生成图片。\n- 界面有英文、葡萄牙文和简体中文。代码以 AGPL-3.0 开源，本插件连接的是 noergo.com 上的服务。"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "noergo",
+  "description": "The noergo plugin: the whiteboard for AI agents, with skills for mind maps and sorting notes.",
+  "owner": {
+    "name": "noergo",
+    "url": "https://noergo.com"
+  },
+  "plugins": [
+    {
+      "name": "noergo",
+      "source": "./",
+      "description": "Build, read and reorganize mind maps, boards and notes in noergo while you talk."
+    }
+  ]
+}

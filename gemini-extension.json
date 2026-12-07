@@ -1,0 +1,10 @@
+{
+  "name": "noergo",
+  "version": "0.1.0",
+  "description": "Build, read and reorganize mind maps, boards and notes in noergo while you talk.",
+  "mcpServers": {
+    "noergo": {
+      "httpUrl": "https://noergo.com/mcp"
+    }
+  }
+}
